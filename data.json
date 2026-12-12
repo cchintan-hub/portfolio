@@ -1,19 +1,139 @@
 {
-"name":"Your Name","title":"BTech CSE Student · AI/ML Enthusiast",
-"tagline":"I build intelligent software and love turning data into useful products.",
-"photo":"","resume":"assets/resume.pdf","github":"https://github.com/yourusername","linkedin":"https://linkedin.com/in/yourusername",
-"email":"you@example.com","location":"India","formspree":"https://formspree.io/f/your_form_id",
-"about":{"text":"I'm a Computer Science Engineering student passionate about Artificial Intelligence, backend systems and solving real-world problems with code.","background":"BTech in Computer Science & Engineering with a strong base in data structures, algorithms, databases and machine learning.","learning":["Deep Learning & Neural Networks","Large Language Models","System Design"]},
-"skills":[{"category":"Programming","items":["Python","C++","SQL"]},{"category":"AI / ML","items":["Machine Learning","Deep Learning","LLMs"]},{"category":"Tools","items":["Git","GitHub","VS Code","Jupyter"]},{"category":"Databases","items":["MySQL","MongoDB","SQLite"]}],
-"projects":[
-{"name":"VendorBridge","description":"A platform connecting local vendors with buyers, with listings, search and order management.","tech":["Python","SQL","HTML/CSS"],"image":"","github":"","demo":""},
-{"name":"Quick Travel Score","description":"Scores destinations on cost, time and convenience to help travellers decide quickly.","tech":["Python","APIs","JavaScript"],"image":"","github":"","demo":""},
-{"name":"Upcoming AI/ML Project","description":"A machine learning project in progress. Details coming soon.","tech":["Python","PyTorch"],"image":"","github":"","demo":""}],
-"education":{"university":"Your University","degree":"B.Tech in Computer Science & Engineering","semester":"Semester 5","courses":["Data Structures","Algorithms","DBMS","Operating Systems","Machine Learning","Computer Networks"],"achievement":"CGPA 8.5 / 10"},
-"certs":[
-{"title":"Machine Learning Specialization","org":"Coursera","type":"Certification","link":""},
-{"title":"Google Certificate","org":"Google","type":"Certification","link":""},
-{"title":"Credly Badge","org":"Credly","type":"Badge","link":""},
-{"title":"NPTEL Course","org":"NPTEL","type":"Course","link":""},
-{"title":"Hackathon Participant","org":"Your Hackathon","type":"Hackathon","link":""}]
+  "name": "Your Name",
+  "title": "BTech CSE Student · AI/ML Enthusiast",
+  "tagline": "I build intelligent software and love turning data into useful products.",
+  "photo": "",
+  "resume": "assets/resume.pdf",
+  "github": "https://github.com/yourusername",
+  "linkedin": "https://linkedin.com/in/yourusername",
+  "email": "you@example.com",
+  "location": "India",
+  "formspree": "https://formboost.app/f/o47psvks",
+  "about": {
+    "text": "I'm a Computer Science Engineering student passionate about Artificial Intelligence, backend systems and solving real-world problems with code.",
+    "background": "BTech in Computer Science & Engineering with a strong base in data structures, algorithms, databases and machine learning.",
+    "learning": [
+      "Deep Learning & Neural Networks",
+      "Large Language Models",
+      "System Design"
+    ]
+  },
+  "skills": [
+    {
+      "category": "Programming",
+      "items": [
+        "Python",
+        "C++",
+        "SQL"
+      ]
+    },
+    {
+      "category": "AI / ML",
+      "items": [
+        "Machine Learning",
+        "Deep Learning",
+        "LLMs"
+      ]
+    },
+    {
+      "category": "Tools",
+      "items": [
+        "Git",
+        "GitHub",
+        "VS Code",
+        "Jupyter"
+      ]
+    },
+    {
+      "category": "Databases",
+      "items": [
+        "MySQL",
+        "MongoDB",
+        "SQLite"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "VendorBridge",
+      "description": "A platform connecting local vendors with buyers, with listings, search and order management.",
+      "tech": [
+        "Python",
+        "SQL",
+        "HTML/CSS"
+      ],
+      "image": "",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "name": "Quick Travel Score",
+      "description": "Scores destinations on cost, time and convenience to help travellers decide quickly.",
+      "tech": [
+        "Python",
+        "APIs",
+        "JavaScript"
+      ],
+      "image": "",
+      "github": "",
+      "demo": ""
+    },
+    {
+      "name": "Upcoming AI/ML Project",
+      "description": "A machine learning project in progress. Details coming soon.",
+      "tech": [
+        "Python",
+        "PyTorch"
+      ],
+      "image": "",
+      "github": "",
+      "demo": ""
+    }
+  ],
+  "education": {
+    "university": "Your University",
+    "degree": "B.Tech in Computer Science & Engineering",
+    "semester": "Semester 5",
+    "courses": [
+      "Data Structures",
+      "Algorithms",
+      "DBMS",
+      "Operating Systems",
+      "Machine Learning",
+      "Computer Networks"
+    ],
+    "achievement": "CGPA 8.5 / 10"
+  },
+  "certs": [
+    {
+      "title": "Machine Learning Specialization",
+      "org": "Coursera",
+      "type": "Certification",
+      "link": ""
+    },
+    {
+      "title": "Google Certificate",
+      "org": "Google",
+      "type": "Certification",
+      "link": ""
+    },
+    {
+      "title": "Credly Badge",
+      "org": "Credly",
+      "type": "Badge",
+      "link": ""
+    },
+    {
+      "title": "NPTEL Course",
+      "org": "NPTEL",
+      "type": "Course",
+      "link": ""
+    },
+    {
+      "title": "Hackathon Participant",
+      "org": "Your Hackathon",
+      "type": "Hackathon",
+      "link": ""
+    }
+  ]
 }
