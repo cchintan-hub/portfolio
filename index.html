@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<style>
+:root{--c1:#F5F0E8;--c2:#E5D8C5;--c3:#B99A7B;--c4:#76543D;--c5:#29231F}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;font-size:clamp(16px,.5vw + 11px,24px)}
+body{background:var(--c5);color:var(--c1);font:1.15rem/1.75 system-ui,sans-serif}
+h1,h2,h3{font-family:Georgia,serif;font-weight:700}
+#bg{position:fixed;inset:0;z-index:0}main,nav,footer{position:relative;z-index:1}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:1rem 4vw;background:#29231Fdd;backdrop-filter:blur(10px);border-bottom:1px solid #b99a7b33}
+nav b{font-family:Georgia,serif;color:var(--c3);font-size:1.6rem}nav div{display:flex;gap:2rem;flex-wrap:wrap}
+nav a{color:var(--c2);text-decoration:none;font-size:1.1rem;font-weight:500}nav a:hover{color:var(--c3)}
+section{width:min(92vw,92rem);margin:auto;padding:4.5rem 0 1rem}
+.hero{min-height:100vh;display:flex;align-items:center;gap:4rem;padding-top:6rem}
+.hero small{color:var(--c3);letter-spacing:.25em;text-transform:uppercase;font-size:1.1rem;font-weight:600}
+.hero h1{font-size:clamp(3.5rem,8vw,9rem);line-height:1.02;margin:.6rem 0}
+.hero h2{color:var(--c3);font-size:clamp(1.5rem,2.6vw,3rem)}.hero p{max-width:46rem;margin:1.2rem 0 1.6rem;color:var(--c2);font-size:1.4rem}
+.hero img{width:22rem;height:22rem;border-radius:50%;object-fit:cover;border:5px solid var(--c3);box-shadow:0 0 80px #b99a7b55}
+.btn{display:inline-block;padding:1rem 2.3rem;border-radius:40px;background:var(--c3);color:var(--c5);text-decoration:none;font-weight:700;border:2px solid var(--c3);margin:.5rem .8rem .5rem 0;cursor:pointer;font-size:1.15rem;transition:.25s}
+.btn:hover{background:var(--c1);transform:translateY(-3px)}.btn.o{background:none;color:var(--c1)}.btn.o:hover{background:var(--c3);color:var(--c5)}
+.soc a{color:var(--c3);margin-right:1.6rem;text-decoration:none;font-weight:700;font-size:1.25rem}.soc a:hover{color:var(--c1)}
+.stats{display:flex;gap:3.5rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid #b99a7b55;flex-wrap:wrap}
+.stats b{display:block;font:700 3.4rem/1 Georgia,serif;color:var(--c3)}.stats span{color:var(--c2);font-size:1.1rem}
+h2.t{font-size:clamp(2.6rem,4.5vw,4.6rem);margin-bottom:2.2rem}h2.t:after{content:"";display:block;width:5rem;height:5px;background:var(--c3);margin-top:.7rem}
+.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr))}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--c1);color:var(--c5);border-radius:1.4rem;padding:2.4rem;box-shadow:0 12px 36px #0007;transition:.3s;font-size:1.2rem}
+.card:hover{transform:translateY(-8px)}.card h3{color:var(--c4);margin-bottom:.7rem;font-size:2rem}
+.glass{background:#f5f0e81a;border:1px solid #b99a7b66;border-radius:1.4rem;padding:2.6rem;backdrop-filter:blur(8px);font-size:1.3rem}
+.glass h3{font-size:2rem;color:var(--c3)}
+.tag{display:inline-block;background:var(--c2);color:var(--c4);border-radius:30px;padding:.35rem 1.1rem;margin:.3rem .5rem .3rem 0;font-size:1.05rem;font-weight:600}
+.glass .tag{background:#b99a7b33;color:var(--c1)}
+.proj .im{aspect-ratio:16/8;border-radius:1rem;margin-bottom:1.4rem;background:linear-gradient(135deg,var(--c3),var(--c4));object-fit:cover;width:100%;display:block}
+.proj p{font-size:1.25rem}.proj a{color:var(--c4);font-weight:700;margin-right:1.4rem;font-size:1.2rem}
+.two{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,30rem),1fr))}
+form{display:grid;gap:1.1rem}input,textarea{padding:1.1rem;border-radius:.9rem;border:1px solid var(--c3);background:#f5f0e812;color:var(--c1);font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--c3)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}.rv.on{opacity:1;transform:none}
+footer{text-align:center;padding:3rem;color:var(--c3);font-size:1.05rem}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+@media(max-width:700px){.hero{flex-direction:column-reverse;text-align:center;padding-top:6rem}.hero img{width:14rem;height:14rem}nav div{display:none}.stats{justify-content:center}}
+
+.tabs{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem}
+.tb{background:none;border:2px solid var(--c3);color:var(--c2);padding:.6rem 1.5rem;border-radius:40px;font:600 1.1rem system-ui;cursor:pointer;transition:.25s}
+.tb:hover{background:#b99a7b33}.tb.on{background:var(--c3);color:var(--c5)}
+.sk{display:grid;gap:1.5rem;grid-template-columns:repeat(4,1fr)}
+.st{position:relative;overflow:hidden;background:var(--c1);color:var(--c5);border-radius:1.3rem;padding:2.2rem 1rem 1.8rem;text-align:center;box-shadow:0 10px 30px #0006;cursor:default;transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,box-shadow .3s}
+.st:before{content:"";position:absolute;inset:0;opacity:0;transition:.3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),#b99a7b66,transparent 65%)}
+.st:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-10px);box-shadow:0 22px 45px #000a,0 0 0 2px var(--c3)}
+.st:hover:before{opacity:1}.st>*{position:relative;display:block}
+.st img,.st .fb{width:4.6rem;height:4.6rem;margin:0 auto 1rem;transition:.35s}
+.st .fb{display:flex;align-items:center;justify-content:center;font-size:2.6rem;background:var(--c2);border-radius:50%;color:var(--c4);font-weight:700}
+.st:hover img,.st:hover .fb{transform:scale(1.2) rotate(-6deg)}
+.st b{font-size:1.35rem}.st small{color:var(--c4);font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.st.hide{display:none}
+.rv.on .st{animation:pop .55s both;animation-delay:var(--d,0ms)}
+@keyframes pop{from{opacity:0;translate:0 28px;scale:.85}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:1100px){.sk{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.sk{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<canvas id="bg"></canvas><nav id="nav"></nav><main id="app"></main><footer id="ft"></footer>
+<script>
+/* ---- 3D neural network background ---- */
+const cv=document.getElementById('bg'),g=cv.getContext('2d');let W,H,mx=-999,my=-999,tx=0,ty=0,ay=0,ax=0;
+const N=[...Array(95)].map(()=>{const u=Math.random()*2-1,t=Math.random()*6.283,r=230+Math.random()*120,s=Math.sqrt(1-u*u);return{x:r*s*Math.cos(t),y:r*u,z:r*s*Math.sin(t),p:Math.random()*9}});
+const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};rs();addEventListener('resize',rs);
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;tx=(e.clientX/W-.5)*.8;ty=(e.clientY/H-.5)*.5});
+function draw(T){g.clearRect(0,0,W,H);ay+=.0025;ax+=(ty-ax)*.04;const sy=Math.sin(ay+tx),cy=Math.cos(ay+tx),sx=Math.sin(ax),cx=Math.cos(ax),k=Math.min(W,H)/620;
+const P=N.map(n=>{let x=n.x*cy-n.z*sy,z=n.x*sy+n.z*cy,y=n.y*cx-z*sx;z=n.y*sx+z*cx;const s=700/(700+z);return{x:W*(W>800?.62:.5)+x*s*k,y:H/2+y*s*k,s,z,p:n.p}});
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120*Math.max(a.s,.6)*k+30){const al=(1-d/170)*.45*Math.min(a.s,b.s);g.strokeStyle=`rgba(185,154,123,${Math.max(al,0)})`;g.lineWidth=.8;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+if(Math.sin(T/700+i*j)>.985){const f=(T/400%1);g.fillStyle='#F5F0E8';g.beginPath();g.arc(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,2.2,0,7);g.fill()}}}
+P.forEach(p=>{const m=Math.hypot(p.x-mx,p.y-my),h=m<150;if(h){g.strokeStyle=`rgba(229,216,197,${1-m/150})`;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(mx,my);g.stroke()}
+g.fillStyle=h?'#F5F0E8':Math.sin(T/500+p.p)>.8?'#E5D8C5':'#B99A7B';g.beginPath();g.arc(p.x,p.y,(h?5:2.5)*p.s,0,7);g.fill()});requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+/* ---- content ---- */
+const DV={python:'python','c++':'cplusplus',c:'c',java:'java',javascript:'javascript',typescript:'typescript',html:'html5',html5:'html5',css:'css3',css3:'css3',react:'react',nodejs:'nodejs',mysql:'mysql',mongodb:'mongodb',sqlite:'sqlite',postgresql:'postgresql',git:'git',github:'github',vscode:'vscode',jupyter:'jupyter',docker:'docker',linux:'linux',tensorflow:'tensorflow',pytorch:'pytorch',numpy:'numpy',pandas:'pandas',scikitlearn:'scikitlearn',opencv:'opencv',flask:'flask',django:'django',fastapi:'fastapi',bash:'bash',figma:'figma',firebase:'firebase',redis:'redis',aws:'amazonwebservices',kubernetes:'kubernetes',go:'go',rust:'rust',matlab:'matlab',r:'r',colab:'googlecolab',anaconda:'anaconda'},
+EM={machinelearning:'🤖',deeplearning:'🧠',llms:'💬',llm:'💬',sql:'🗄️',ai:'✨',nlp:'📝',computervision:'👁️',datascience:'📊'};
+function skTile(n,c,i){const k=n.toLowerCase().replace(/[^a-z0-9+]/g,''),f=EM[k]||n[0].toUpperCase(),v=DV[k];
+const ic=v?`<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${v}/${v}-original.svg" alt="${n}" data-f="${f}" onerror="this.outerHTML='<span class=fb>'+this.dataset.f+'</span>'">`:`<span class="fb">${f}</span>`;
+return `<div class="st" data-c="${c}" style="--d:${i*45}ms">${ic}<b>${n}</b><small>${c}</small></div>`}
+const L=(u,t,c='')=>u?`<a ${c?`class="${c}" `:''}href="${u}" target="_blank" rel="noopener">${t}</a>`:'';
+const tags=a=>(a||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(d=>{
+document.title=d.name+' | Portfolio';
+nav.innerHTML=`<b>${d.name}</b><div>${['about','skills','projects','education','achievements','contact'].map(s=>`<a href="#${s}">${s[0].toUpperCase()+s.slice(1)}</a>`).join('')}</div>`;
+app.innerHTML=`
+<section class="hero"><div><small>Hello, I'm</small><h1>${d.name}</h1><h2>${d.title}</h2><p>${d.tagline}</p>
+<a class="btn" href="#projects">View Projects</a><a class="btn o" href="${d.resume}" download>Download Resume</a>
+<div class="soc" style="margin-top:14px">${L(d.github,'GitHub')}${L(d.linkedin,'LinkedIn')}${L('mailto:'+d.email,'Email')}</div>
+<div class="stats"><div><b>${d.projects.length}</b><span>Projects</span></div><div><b>${d.certs.length}</b><span>Certifications</span></div><div><b>${d.skills.reduce((a,c)=>a+c.items.length,0)}</b><span>Technologies</span></div></div></div>
+${d.photo?`<img src="${d.photo}" alt="${d.name}">`:''}</section>
+<section id="about" class="rv"><h2 class="t">About Me</h2><div class="two"><div class="glass"><p>${d.about.text}</p><br><p>${d.about.background}</p></div>
+<div class="glass"><h3>Currently Learning</h3><br>${tags(d.about.learning)}</div></div></section>
+<section id="skills" class="rv"><h2 class="t">Technical Skills</h2><div class="tabs">${['All',...d.skills.map(x=>x.category)].map((c,i)=>`<button class="tb${i?'':' on'}" data-c="${c}">${c}</button>`).join('')}</div><div class="sk">${d.skills.flatMap(x=>x.items.map(n=>[n,x.category])).map(([n,c],i)=>skTile(n,c,i)).join('')}</div></section>
+<section id="projects" class="rv"><h2 class="t">Projects</h2><div class="grid g2">${d.projects.map(p=>`<div class="card proj">${p.image?`<img class="im" src="${p.image}" alt="${p.name}">`:'<div class="im"></div>'}<h3>${p.name}</h3><p>${p.description}</p><div style="margin:10px 0">${tags(p.tech)}</div>${L(p.github,'GitHub ↗')}${L(p.demo,'Live Demo ↗')}</div>`).join('')}</div></section>
+<section id="education" class="rv"><h2 class="t">Education</h2><div class="glass"><h3>${d.education.degree}</h3><p style="color:var(--c3)">${d.education.university} · ${d.education.semester}</p><p>🏆 ${d.education.achievement}</p><br><b>Relevant Coursework</b><div style="margin-top:8px">${tags(d.education.courses)}</div></div></section>
+<section id="achievements" class="rv"><h2 class="t">Certifications & Achievements</h2><div class="grid">${d.certs.map(c=>`<div class="card"><span class="tag">${c.type}</span><h3>${c.title}</h3><p>${c.org}</p>${c.link?`<a href="${c.link}" target="_blank" rel="noopener" style="color:var(--c4);font-weight:600">View ↗</a>`:''}</div>`).join('')}</div></section>
+<section id="contact" class="rv"><h2 class="t">Contact</h2><div class="two"><div class="glass"><p>📧 ${d.email}</p><p>📍 ${d.location}</p><br>${L(d.linkedin,'LinkedIn','btn o')}${L(d.github,'GitHub','btn o')}</div>
+<form id="f" class="glass"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Your email" required><textarea name="message" rows="5" placeholder="Message" required></textarea><button class="btn" style="border:0">Send Message</button><small id="st"></small></form></div></section>`;
+
+document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tb').forEach(x=>x.classList.toggle('on',x==b));let k=0;
+document.querySelectorAll('.st').forEach(t=>{const show=b.dataset.c=='All'||t.dataset.c==b.dataset.c;t.classList.toggle('hide',!show);if(show){t.style.animation='none';t.offsetWidth;t.style.animation='';t.style.setProperty('--d',k++*45+'ms')}})});
+document.querySelectorAll('.st').forEach(t=>{t.onmousemove=e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty('--ry',(x-.5)*22+'deg');t.style.setProperty('--rx',(.5-y)*22+'deg');t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')};t.onmouseleave=()=>{t.style.setProperty('--rx','0deg');t.style.setProperty('--ry','0deg')}});
+ft.textContent=`© ${new Date().getFullYear()} ${d.name}`;
+f.onsubmit=async e=>{e.preventDefault();st.textContent='Sending…';try{const r=await fetch(d.formspree,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});st.textContent=r.ok?'Thanks! Message sent ✔':'Failed. Check Formspree ID.';if(r.ok)f.reset()}catch{st.textContent='Network error.'}};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.1});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}).catch(()=>app.innerHTML='<section><h2>Could not load data.json</h2><p>Serve this site over http (GitHub Pages or a local server).</p></section>');
+</script></body></html>

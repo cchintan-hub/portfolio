@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Portfolio Admin</title>
+<style>
+:root{--c1:#F5F0E8;--c2:#E5D8C5;--c3:#B99A7B;--c4:#76543D;--c5:#29231F}
+*{box-sizing:border-box}body{margin:0;background:var(--c1);color:var(--c5);font:15px/1.5 system-ui,sans-serif;padding:20px;max-width:900px;margin:auto}
+h1{font-family:Georgia,serif;color:var(--c4)}.bar{background:var(--c5);color:var(--c1);padding:18px;border-radius:14px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:20px}
+input,textarea{width:100%;padding:9px;border:1px solid var(--c3);border-radius:8px;background:#fff;font:inherit}
+label{display:block;margin:8px 0;font-weight:600;font-size:.85rem;color:var(--c4)}
+fieldset{border:1px solid var(--c3);border-radius:12px;margin:12px 0;background:#fff8}legend{font-weight:700;text-transform:capitalize;color:var(--c4);padding:0 8px}
+.it{border:1px dashed var(--c3);border-radius:10px;padding:8px 12px;margin:10px 0;background:var(--c2)}
+button{background:var(--c4);color:var(--c1);border:0;padding:9px 18px;border-radius:8px;cursor:pointer;font:inherit;margin:4px 4px 4px 0}button:hover{background:var(--c5)}button.x{background:#a33}
+#save{position:sticky;bottom:10px;background:var(--c3);color:var(--c5);font-weight:700;padding:14px 28px;box-shadow:0 4px 20px #0005}
+#msg{font-weight:700;margin:10px 0}.up{display:flex;gap:8px;align-items:center}.up input[type=file]{width:auto}
+</style></head><body>
+<h1>Portfolio Admin</h1>
+<div class="bar"><div><small>Repo (user/repo)</small><input id="repo" placeholder="yourname/portfolio"></div><div><small>Branch</small><input id="br" value="main"></div>
+<div><small>GitHub token (contents: read/write)</small><input id="tok" type="password" placeholder="github_pat_..."></div><div style="align-self:end"><button onclick="load()">Load from GitHub</button></div></div>
+<div id="msg"></div><div id="ed"></div><button id="save" onclick="save()" hidden>💾 Save & Publish to GitHub</button>
+<script>
+const $=s=>document.querySelector(s);let D;
+['repo','br'].forEach(i=>{$('#'+i).value=localStorage['pf_'+i]||$('#'+i).value;$('#'+i).onchange=e=>localStorage['pf_'+i]=e.target.value});
+$('#tok').value=sessionStorage.pf_tok||'';$('#tok').onchange=e=>sessionStorage.pf_tok=e.target.value;
+const say=(t,e)=>{$('#msg').textContent=t;$('#msg').style.color=e?'#a33':'#76543D'};
+const api=p=>`https://api.github.com/repos/${$('#repo').value}/contents/${p}`;
+const H=()=>({Authorization:'Bearer '+$('#tok').value,Accept:'application/vnd.github+json'});
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+async function put(p,content,msg){let sha;const r=await fetch(api(p)+'?ref='+$('#br').value,{headers:H()});if(r.ok)sha=(await r.json()).sha;
+const w=await fetch(api(p),{method:'PUT',headers:H(),body:JSON.stringify({message:msg,content,sha,branch:$('#br').value})});if(!w.ok)throw new Error((await w.json()).message)}
+async function load(){say('Loading…');try{const r=await fetch(api('data.json')+'?ref='+$('#br').value,{headers:H()});if(!r.ok)throw new Error((await r.json()).message);
+D=JSON.parse(decodeURIComponent(escape(atob((await r.json()).content.replace(/\n/g,'')))));$('#ed').innerHTML='';obj($('#ed'),D);$('#save').hidden=false;say('Loaded ✔ edit and press Save.')}catch(e){say('Error: '+e.message,1)}}
+async function save(){say('Saving…');try{await put('data.json',b64(JSON.stringify(D,null,2)),'Update portfolio via admin');say('Saved ✔ Site updates in ~1 minute.')}catch(e){say('Error: '+e.message,1)}}
+const blank=v=>typeof v=='string'?'':Array.isArray(v)?[]:Object.fromEntries(Object.entries(v).map(([a,b])=>[a,blank(b)]));
+function obj(box,o){for(const k in o)field(box,o,k)}
+function field(box,o,k){const v=o[k];
+if(Array.isArray(v)&&(!v.length||typeof v[0]=='string')){const l=document.createElement('label');l.textContent=k+' (one per line)';const t=document.createElement('textarea');t.rows=3;t.value=v.join('\n');t.oninput=()=>o[k]=t.value.split('\n').map(s=>s.trim()).filter(Boolean);l.append(t);box.append(l)}
+else if(Array.isArray(v)){const f=document.createElement('fieldset');f.innerHTML=`<legend>${k}</legend>`;const draw=()=>{f.querySelectorAll('.it,.add').forEach(e=>e.remove());v.forEach((it,i)=>{const d=document.createElement('div');d.className='it';obj(d,it);const x=document.createElement('button');x.className='x';x.textContent='Remove';x.onclick=()=>{v.splice(i,1);draw()};d.append(x);f.append(d)});const a=document.createElement('button');a.className='add';a.textContent='+ Add '+k;a.onclick=()=>{v.push(blank(v[0]||{}));draw()};f.append(a)};draw();box.append(f)}
+else if(typeof v=='object'){const f=document.createElement('fieldset');f.innerHTML=`<legend>${k}</legend>`;obj(f,v);box.append(f)}
+else{const l=document.createElement('label');l.textContent=k;const long=v.length>70||k=='text';const i=document.createElement(long?'textarea':'input');if(long)i.rows=3;i.value=v;i.oninput=()=>o[k]=i.value;
+if(/photo|image|resume/i.test(k)){const w=document.createElement('div');w.className='up';const f=document.createElement('input');f.type='file';f.onchange=()=>{const fr=new FileReader();fr.onload=async()=>{say('Uploading…');try{const p='assets/'+Date.now()+'-'+f.files[0].name.replace(/\s+/g,'_');await put(p,fr.result.split(',')[1],'Upload '+p);o[k]=p;i.value=p;say('Uploaded ✔ now press Save.')}catch(e){say('Error: '+e.message,1)}};fr.readAsDataURL(f.files[0])};w.append(i,f);l.append(w)}else l.append(i);box.append(l)}}
+</script></body></html>
